@@ -61,7 +61,8 @@ lr_pred = lr_model.predict(X_test)
 lr_rmse = float(np.sqrt(mean_squared_error(y_test, lr_pred)))
 
 rf_model = RandomForestRegressor(
-    n_estimators=200,
+    n_estimators=100,
+    max_depth=15,
     random_state=42,
     n_jobs=-1,
 )
@@ -96,7 +97,7 @@ bundle = {
     "importance_df": importance_df,
 }
 
-joblib.dump(bundle, "power_model_bundle.joblib")
+joblib.dump(bundle, "power_model_bundle.joblib", compress=3)
 
 print(f"학습 완료 | Linear RMSE: {lr_rmse:.2f} -> RF RMSE: {rf_rmse:.2f}")
 print("모델 번들이 'power_model_bundle.joblib'에 저장되었습니다.")
