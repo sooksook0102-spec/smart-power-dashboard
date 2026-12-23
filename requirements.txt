@@ -1,4 +1,3 @@
-```text
 pandas
 numpy
 scikit-learn
